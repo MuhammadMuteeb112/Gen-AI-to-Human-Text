@@ -1,0 +1,418 @@
+[
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 1,
+    "source": "We would like to inform you that your application is currently under review. In the event that we require additional documents, we will contact you by email within 5 working days.",
+    "text": "Your application is currently under review. If we need more documents, we'll email you within 5 working days.",
+    "notes": [],
+    "seconds": 47.45,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 2,
+    "source": "It is important to note that the update may reduce delays by up to 20% if caching is enabled.",
+    "text": "It is important to note that the update may reduce delays by up to 20% if caching is enabled.",
+    "notes": [],
+    "seconds": 14.43,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 3,
+    "source": "The report was reviewed by Sara before it was sent to Ali.",
+    "text": "Sara reviewed the report before sending it to Ali.",
+    "notes": [],
+    "seconds": 4.13,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 4,
+    "source": "Due to the fact that the server was unavailable, the team was unable to complete the upload.",
+    "text": "Due to the fact that the server was unavailable, the team was unable to complete the upload.",
+    "notes": [],
+    "seconds": 12.54,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 5,
+    "source": "In order to access your account, you must enter the code that was sent to your email.",
+    "text": "In order to access your account, you must enter the code that was sent to your email.",
+    "notes": [],
+    "seconds": 14.17,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 6,
+    "source": "Please be advised that the meeting has been postponed until Friday.",
+    "text": "The meeting is now postponed until Friday.",
+    "notes": [],
+    "seconds": 3.58,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 7,
+    "source": "We are writing to express our gratitude for your assistance with the project.",
+    "text": "We're thanking you for your help with the project.",
+    "notes": [],
+    "seconds": 4.47,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 8,
+    "source": "The purpose of this document is to provide an explanation of the registration process.",
+    "text": "This document explains the registration process.",
+    "notes": [],
+    "seconds": 3.78,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 9,
+    "source": "The team conducted an evaluation of the results and made a decision to continue testing.",
+    "text": "The team evaluated the results and decided to keep testing.",
+    "notes": [],
+    "seconds": 4.38,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 10,
+    "source": "The feature is currently in the process of being developed by the engineering team.",
+    "text": "The engineering team is currently developing the feature.",
+    "notes": [],
+    "seconds": 3.86,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 11,
+    "source": "The survey included 120 participants, but only 80 completed every question.",
+    "text": "The survey had 120 participants, but only 80 answered all questions.",
+    "notes": [],
+    "seconds": 5.98,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 12,
+    "source": "The company reported revenue of $25,000 in June and $20,000 in July.",
+    "text": "The company reported $25,000 in revenue in June and $20,000 in July.",
+    "notes": [],
+    "seconds": 7.99,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 13,
+    "source": "The service is not available on weekends unless you have a premium subscription.",
+    "text": "The service isn't available on weekends unless you have a premium subscription.",
+    "notes": [],
+    "seconds": 5.9,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 14,
+    "source": "The update might improve performance, but the team has not tested it on older devices.",
+    "text": "The update might improve performance, but it hasn't been tested on older devices.",
+    "notes": [],
+    "seconds": 5.55,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 15,
+    "source": "The manager said \"Do not publish the report\" before leaving the meeting.",
+    "text": "The manager said \"Do not publish the report\" before leaving the meeting.",
+    "notes": [],
+    "seconds": 11.48,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 16,
+    "source": "Further details can be found at https://example.com/help for your reference.",
+    "text": "Further details can be found at https://example.com/help for your reference.",
+    "notes": [],
+    "seconds": 10.55,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 17,
+    "source": "The client paid Sara after Ali approved the invoice.",
+    "text": "Sara received payment from the client after Ali approved the invoice.",
+    "notes": [],
+    "seconds": 4.3,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 18,
+    "source": "This change applies to new accounts only. Existing accounts will keep their current settings.",
+    "text": "This change affects only new accounts. Existing accounts retain their current settings.",
+    "notes": [],
+    "seconds": 4.99,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 19,
+    "source": "The battery lasted 8 hours during testing. This does not mean that it will last as long under every workload.",
+    "text": "The battery lasted 8 hours in testing, but that doesn't mean it will last as long under all workloads.",
+    "notes": [],
+    "seconds": 7.65,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 20,
+    "source": "The project was delayed because the supplier missed the delivery date. As a result, the team moved the launch to Monday.",
+    "text": "The project was delayed when the supplier missed the delivery date, so the team moved the launch to Monday.",
+    "notes": [],
+    "seconds": 7.63,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 1,
+    "source": "We would like to inform you that your application is currently under review. In the event that we require additional documents, we will contact you by email within 5 working days.",
+    "text": "We\u2019re reviewing your application. If we need more documents, we\u2019ll email you within 5 working days.",
+    "notes": [],
+    "seconds": 49.32,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 2,
+    "source": "It is important to note that the update may reduce delays by up to 20% if caching is enabled.",
+    "text": "It is important to note that the update may reduce delays by up to 20% if caching is enabled.",
+    "notes": [],
+    "seconds": 28.48,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 3,
+    "source": "The report was reviewed by Sara before it was sent to Ali.",
+    "text": "Sara reviewed the report before sending it to Ali.",
+    "notes": [],
+    "seconds": 22.76,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 4,
+    "source": "Due to the fact that the server was unavailable, the team was unable to complete the upload.",
+    "text": "Due to the fact that the server was unavailable, the team was unable to complete the upload.",
+    "notes": [],
+    "seconds": 33.23,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 5,
+    "source": "In order to access your account, you must enter the code that was sent to your email.",
+    "text": "To access your account, you must enter the code sent to your email.",
+    "notes": [],
+    "seconds": 27.23,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 6,
+    "source": "Please be advised that the meeting has been postponed until Friday.",
+    "text": "Please be advised that the meeting has been postponed until Friday.",
+    "notes": [],
+    "seconds": 27.18,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 7,
+    "source": "We are writing to express our gratitude for your assistance with the project.",
+    "text": "We are writing to express our gratitude for your assistance with the project.",
+    "notes": [],
+    "seconds": 28.91,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 8,
+    "source": "The purpose of this document is to provide an explanation of the registration process.",
+    "text": "This document explains the registration process.",
+    "notes": [],
+    "seconds": 28.05,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 9,
+    "source": "The team conducted an evaluation of the results and made a decision to continue testing.",
+    "text": "The team conducted an evaluation of the results and decided to continue testing.",
+    "notes": [],
+    "seconds": 30.54,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 10,
+    "source": "The feature is currently in the process of being developed by the engineering team.",
+    "text": "The engineering team is currently developing the feature.",
+    "notes": [],
+    "seconds": 22.93,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 11,
+    "source": "The survey included 120 participants, but only 80 completed every question.",
+    "text": "The survey included 120 participants, but only 80 finished all the questions.",
+    "notes": [],
+    "seconds": 24.8,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 12,
+    "source": "The company reported revenue of $25,000 in June and $20,000 in July.",
+    "text": "The company reported revenue of $25,000 in June and $20,000 in July.",
+    "notes": [],
+    "seconds": 26.27,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 13,
+    "source": "The service is not available on weekends unless you have a premium subscription.",
+    "text": "The service isn\u2019t available on weekends unless you have a premium subscription.",
+    "notes": [],
+    "seconds": 25.03,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 14,
+    "source": "The update might improve performance, but the team has not tested it on older devices.",
+    "text": "The update might improve performance, but the team hasn\u2019t tested it on older devices.",
+    "notes": [],
+    "seconds": 25.28,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 15,
+    "source": "The manager said \"Do not publish the report\" before leaving the meeting.",
+    "text": "The manager said \"Do not publish the report\" before leaving the meeting.",
+    "notes": [
+      "Kept original (The manager said \"Do not publish the rep...): Link or quoted text changed."
+    ],
+    "seconds": 30.73,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 16,
+    "source": "Further details can be found at https://example.com/help for your reference.",
+    "text": "You can find further details at https://example.com/help for your reference.",
+    "notes": [],
+    "seconds": 25.0,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 17,
+    "source": "The client paid Sara after Ali approved the invoice.",
+    "text": "The client paid Sara after Ali approved the invoice.",
+    "notes": [],
+    "seconds": 23.98,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 18,
+    "source": "This change applies to new accounts only. Existing accounts will keep their current settings.",
+    "text": "This change applies only to new accounts; existing accounts will retain their current settings.",
+    "notes": [],
+    "seconds": 24.78,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 19,
+    "source": "The battery lasted 8 hours during testing. This does not mean that it will last as long under every workload.",
+    "text": "The battery lasted 8 hours during testing. However, this doesn\u2019t guarantee it will last as long under all workloads.",
+    "notes": [],
+    "seconds": 27.04,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 20,
+    "source": "The project was delayed because the supplier missed the delivery date. As a result, the team moved the launch to Monday.",
+    "text": "The project was delayed because the supplier missed the delivery date, and as a result, the team moved the launch to Monday.",
+    "notes": [],
+    "seconds": 28.52,
+    "stage": "initial improved prompt (before attribution follow-up)"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 3,
+    "source": "The report was reviewed by Sara before it was sent to Ali.",
+    "text": "Sara reviewed the report before sending it to Ali.",
+    "notes": [],
+    "seconds": 26.43,
+    "stage": "final targeted retest"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 4,
+    "source": "Due to the fact that the server was unavailable, the team was unable to complete the upload.",
+    "text": "The team couldn\u2019t complete the upload because the server was unavailable.",
+    "notes": [],
+    "seconds": 27.39,
+    "stage": "final targeted retest"
+  },
+  {
+    "model": "gemma3:4b-it-q4_K_M",
+    "case": 14,
+    "source": "The update might improve performance, but the team has not tested it on older devices.",
+    "text": "The update might improve performance, but the team hasn\u2019t tested it on older devices.",
+    "notes": [],
+    "seconds": 27.78,
+    "stage": "final targeted retest"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 3,
+    "source": "The report was reviewed by Sara before it was sent to Ali.",
+    "text": "Sara reviewed the report before sending it to Ali.",
+    "notes": [],
+    "seconds": 42.51,
+    "stage": "final targeted retest"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 4,
+    "source": "Due to the fact that the server was unavailable, the team was unable to complete the upload.",
+    "text": "The team couldn't complete the upload because the server was unavailable.",
+    "notes": [],
+    "seconds": 5.24,
+    "stage": "final targeted retest"
+  },
+  {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "case": 14,
+    "source": "The update might improve performance, but the team has not tested it on older devices.",
+    "text": "The update might improve performance, but the team has not tested it on older devices.",
+    "notes": [],
+    "seconds": 14.03,
+    "stage": "final targeted retest"
+  }
+]
