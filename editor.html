@@ -1,27 +1,90 @@
-﻿<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Draft editor</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#23392f;font:16px/1.55 "Segoe UI",sans-serif}main{max-width:1080px;margin:8vh auto;padding:24px}h1{font:normal clamp(40px,7vw,76px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0 0 32px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}label{display:block;font-weight:600}textarea{display:block;width:100%;height:310px;margin:8px 0;padding:18px;border:1px solid #a3b1a5;border-radius:8px;background:#fffefa;color:inherit;font:17px/1.6 Georgia,serif;resize:vertical}footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}select,button{padding:10px;border:1px solid #86978a;border-radius:6px;font:inherit}button{background:#214e3d;color:white;cursor:pointer}button:disabled{opacity:.55}#status{white-space:pre-line}@media(max-width:700px){main{margin:0 auto}section{grid-template-columns:1fr}textarea{height:180px}}
-</style><main><h1>Draft editor</h1><section><label>English draft<textarea id="draft" maxlength="8000" placeholder="Paste your English text…"></textarea></label><label>Revised text<textarea id="result" readonly></textarea></label></section><footer><label for="model">Local model</label><select id="model"></select><button id="run" disabled>Humanize text</button><button id="copy" disabled>Copy result</button></footer><p id="status" role="status"></p></main>
-<script>
-const el=id=>document.getElementById(id);
-async function init(){
-  try{const models=await (await fetch('/models')).json();
-    for(const model of models)el('model').add(new Option(model.split(':')[0],model));
-    el('run').disabled=false;
-  }catch{el('status').textContent='Could not load models. Reload to retry.'}
-}
-el('run').onclick=async()=>{
-  if(!el('draft').value.trim()){el('status').textContent='Enter some English text first.';el('draft').focus();return}
-  el('run').disabled=el('copy').disabled=el('draft').disabled=el('model').disabled=true;
-  el('result').value='';el('status').textContent='Editing on your computer…';
-  try{const response=await fetch('/rewrite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:el('draft').value,model:el('model').value})});
-    const data=await response.json();if(!response.ok)throw Error(data.error);
-    el('result').value=data.text;el('status').textContent=data.notes.join('\n')||'Ready for review.';el('copy').disabled=false;
-  }catch(error){el('status').textContent=error.message}
-  finally{el('run').disabled=el('draft').disabled=el('model').disabled=false}
-};
-el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('result').value);el('status').textContent='Copied.'}catch{el('result').select();el('status').textContent='Press Ctrl+C to copy.'}};
-init();
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkwell · Text Humanizer</title>
+  <link rel="stylesheet" href="/editor.css">
+  <script defer src="/editor.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand"><span class="seal" data-icon="feather"></span>Inkwell</div>
+      <div class="tools">
+        <span class="local" data-icon="shield">On-device editing</span>
+        <button id="about" data-icon="help">How it works</button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Text <em>Humanizer</em></h1>
+      <p>Turn stiff English into natural writing while keeping your point intact.</p>
+    </div>
+    <div class="settings">
+      <fieldset>
+        <legend>Tone</legend>
+        <div class="tones">
+          <label><input name="tone" type="radio" value="natural" checked><span data-icon="leaf">Natural</span></label>
+          <label><input name="tone" type="radio" value="professional"><span data-icon="briefcase">Professional</span></label>
+          <label><input name="tone" type="radio" value="casual"><span data-icon="chat">Casual</span></label>
+        </div>
+      </fieldset>
+      <label class="model">Model
+        <span class="model-box" data-icon="cpu">
+          <select id="model" aria-label="Local model"><option>Loading…</option></select>
+          <span data-icon="down"></span>
+        </span>
+      </label>
+    </div>
+    <div class="paper">
+      <section>
+        <div class="panel-head">
+          <label for="draft" data-icon="edit">Original text</label>
+          <div class="actions">
+            <button id="paste" data-icon="paste">Paste</button>
+            <button id="clear" aria-label="Clear draft" title="Clear draft" data-icon="trash" disabled></button>
+          </div>
+        </div>
+        <div class="writing">
+          <textarea id="draft" maxlength="8000" lang="en" placeholder="Type or paste your English text here…" aria-describedby="count"></textarea>
+          <button id="sample" data-icon="file">Try an example</button>
+        </div>
+        <div class="panel-foot">
+          <div class="counts"><span id="inputWords">0 words</span><span id="count">0 / 8,000 characters</span></div>
+          <button class="primary" id="run" disabled>Humanize text<span data-icon="arrow"></span></button>
+        </div>
+      </section>
+      <section class="output">
+        <div class="panel-head">
+          <h2 data-icon="spark">Humanized text</h2>
+          <label class="switch"><input id="highlight" type="checkbox" disabled>Show changes</label>
+        </div>
+        <div class="writing" id="view">
+          <div id="empty">
+            <div class="art" aria-hidden="true"><div class="sheet"></div><div class="sheet top"></div><span data-icon="feather"></span></div>
+            <p id="hint">Your rewrite will appear here.</p>
+          </div>
+          <div id="result" role="region" aria-label="Revised text" tabindex="0" hidden></div>
+        </div>
+        <div class="panel-foot">
+          <span id="outputWords">0 words</span>
+          <button id="copy" data-icon="copy" disabled>Copy text</button>
+        </div>
+      </section>
+    </div>
+    <div class="info"><span data-icon="lock">Your text stays on this computer.</span><span class="shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to humanize</span></div>
+    <div id="status" role="status"></div>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog">
+      <h2 id="guideTitle">How it works</h2>
+      <p>Paste an English draft, choose a tone and select a model installed in Ollama. Qwen3 is the faster option on this computer.</p>
+      <p>Inkwell reads each paragraph together, then checks the wording and key details sentence by sentence. It retries weak edits and keeps the ones that pass. If a sentence stays unchanged, you’ll see why.</p>
+      <p>Use <b>Show changes</b> to highlight new wording. Review the meaning, especially names, numbers and who did what, before copying.</p>
+      <button class="primary">Got it</button>
+    </form>
+  </dialog>
+</body>
+</html>

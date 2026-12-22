@@ -1,7 +1,41 @@
 ﻿import re
 
+from checks import PROTECTED
+
 BOUNDARY = re.compile(r"^\s*(?:#{1,6}\s|>|\||[-*+]\s|\d+[.)]\s|\x60{3,}|~{3,})")
 FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})")
+
+
+BREAK = re.compile(r'(?<=[.!?])\s+(?=[A-Z0-9"“])')
+ABBREVIATION = re.compile(r"\b(?:(?i:mr|mrs|ms|dr|prof|sr|jr|st|vs|e\.g|i\.e)|[A-Z])\.$")
+
+
+def sentences(text):
+    """Split prose conservatively, never inside quotes, inline code or URLs."""
+    protected = list(PROTECTED.finditer(text))
+    start = 0
+    for match in BREAK.finditer(text):
+        end = match.start()
+        if any(span.start() <= end < span.end() for span in protected):
+            continue
+        if ABBREVIATION.search(text, start, end):
+            continue
+        yield text[start:end]
+        start = match.end()
+    yield text[start:]
+
+
+def chunks(body):
+    """Split long prose at sentence breaks, keeping separators for reassembly."""
+    while len(body) > 1400:
+        breaks = list(re.finditer(r"(?<=[.!?])\s+(?=[A-Z])", body[:1401]))
+        if not breaks:
+            break
+        cut = breaks[-1]
+        yield body[:cut.start()], True
+        yield cut[0], False
+        body = body[cut.end():]
+    yield body, True
 
 
 def segments(text):
@@ -38,7 +72,7 @@ def segments(text):
         if match:
             prefix, body, suffix = match.groups()
             yield prefix, False
-            yield body, True
+            yield from chunks(body)
             yield suffix, False
         else:
             yield block, False

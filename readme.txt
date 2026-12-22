@@ -17,29 +17,36 @@ Run on Windows
    open app.py and click Run Python File. The optional VS Code task expects a
    project virtual environment created with: py -m venv .venv
 4. The editor opens in Edge, then tries Chrome or the default browser if needed.
-   You can also open http://127.0.0.1:8765/ manually. Keep the server running.
-5. Paste English text, select a model, click Humanize text, compare the two
-   drafts, and copy the result. Press Ctrl+C in the server terminal to stop.
+   Keep the server running. Use the URL printed in the terminal (normally
+   http://127.0.0.1:8765/, or port 8766 if an older editor is still running).
+5. Paste English text, select Natural, Professional or Casual and a model.
+   Click Humanize text or press Ctrl+Enter. Show changes highlights new words.
+   Copy text copies the clean result. Press Ctrl+C in the terminal to stop.
 
 How it works
 ------------
-app.py and editor.html serve the browser interface on the loopback address.
+app.py serves editor.html, editor.css and editor.js on the loopback address.
 draft.py groups soft-wrapped lines into paragraphs, keeping list markers,
 Markdown headings, blockquotes, pipe-prefixed table lines and fenced code.
-rewrite.py sends one paragraph at a time with up to 900 characters each from
-the preceding and following paragraphs as context. Four editing examples guide
-natural rewriting. Failed attempts receive targeted feedback. local_model.py calls the selected
-model through Ollama at 127.0.0.1:11434. checks.py compares numbers, selected
-units, URLs, quoted spans, and qualifiers such as "unless" and "up to".
+Long passages are split at sentence breaks. rewrite.py passes up to 500
+characters of context on each side to the chosen local Ollama model. Each
+sentence has an ID so the model can read the paragraph as a whole while
+returning a separate rewrite for each sentence.
+phrasing.py produces a separate rule-based alternative for wordy sentences.
+checks.py screens numbers, units, links, quoted spans, selected names and
+qualifiers. Unchanged and punctuation-only edits do not count as rewrites.
 A narrow equivalence list allows expressions like "in the event that" -> "if"
 and negative contractions. Other qualifiers remain conservative.
-If a check fails, the editor retries once; if it fails again, the original paragraph
-is kept and the interface explains why.
+Sentences of eight or more words must also clear a word-level change threshold.
+Only rejected sentences get a second attempt, with specific feedback. The
+editor keeps good edits even if another sentence fails. If no edits pass,
+the original stays on the left and the right pane explains the problem.
+These checks are heuristics, not a semantic verification model.
 
 Limits
 ------
-Drafts can contain up to 8,000 characters. Editable paragraphs longer than 2,400
-characters are kept unchanged; split them before submitting to rewrite them.
+Drafts can contain up to 8,000 characters. Passages longer than 2,400 characters
+without a suitable break are kept unchanged; split them before submitting.
 The checks are pattern-based: valid paraphrases may be rejected and changes
 in meaning can go undetected. Review names, claims and attribution yourself.
 The editor does not score AI authorship or guarantee detector results.
@@ -51,7 +58,7 @@ Run: py benchmark.py (20 synthetic passages on each installed model).
 Benchmark results are saved in benchmark-results.json. Rewording and fallback
 counts are not quality scores; inspect meaning and readability manually.
 
-Observed development benchmark
+Historical benchmark (before the hybrid editor)
 ------------------------------
 The initial improved prompt was run on 20 synthetic samples per model:
 Qwen3 changed 15/20 passages (mean 9.2 seconds); Gemma3 changed 13/20
